@@ -1,9 +1,310 @@
-<html>
-<center>
-<button>
-  rabu
-</button>
-  
-</center>
-  
+
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FINANCE PRO - Laporan Keuangan</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#1e293b}
+header{background:#102a43;color:white;padding:22px}
+header h2{margin:0 0 6px}
+header p{margin:0;color:#cbd5e1}
+nav{background:#fff;padding:12px;display:flex;gap:8px;overflow-x:auto;position:sticky;top:0;z-index:5;border-bottom:1px solid #ddd}
+nav a{white-space:nowrap;text-decoration:none;color:#1e40af;padding:10px;font-size:13px;font-weight:bold}
+main{max-width:1100px;margin:auto;padding:16px}
+section{background:white;border-radius:12px;padding:18px;margin-bottom:18px;box-shadow:0 2px 8px #0000000b}
+h3{margin-top:0;color:#163b65}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.card{background:#eaf2ff;padding:17px;border-radius:10px}
+.card small{color:#475569}
+.card h3{font-size:19px;margin:10px 0 0;overflow-wrap:anywhere}
+input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:7px;margin:7px 0 13px;background:white}
+label{font-size:13px;font-weight:bold}
+button{border:0;padding:12px 17px;border-radius:7px;background:#1d4ed8;color:white;font-weight:bold;cursor:pointer}
+button.danger{background:#dc2626;padding:7px 10px}
+button.secondary{background:#475569}
+table{width:100%;border-collapse:collapse;min-width:500px}
+th,td{padding:12px 9px;border-bottom:1px solid #e2e8f0;text-align:left;font-size:13px}
+th{background:#eff6ff}
+.tablewrap{overflow-x:auto}
+.money{text-align:right;white-space:nowrap}
+.total{font-weight:bold;background:#eff6ff}
+.status{padding:12px;border-radius:8px;background:#dcfce7;color:#166534;font-weight:bold}
+footer{text-align:center;padding:25px;color:#64748b;font-size:12px}
+@media(min-width:700px){.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+</style>
+</head>
+<body>
+
+<header>
+<h2>FINANCE PRO</h2>
+<p>Sistem Informasi Laporan Keuangan</p>
+</header>
+
+<nav>
+<a href="#dashboard">Dashboard</a>
+<a href="#input">Input Transaksi</a>
+<a href="#buku">Buku Kas</a>
+<a href="#laba">Laba Rugi</a>
+<a href="#neraca">Neraca</a>
+</nav>
+
+<main>
+
+<section id="dashboard">
+<h3>Dashboard Keuangan</h3>
+<div class="cards">
+<div class="card"><small>Saldo Kas</small><h3 id="kas">Rp0</h3></div>
+<div class="card"><small>Total Pendapatan</small><h3 id="pendapatan">Rp0</h3></div>
+<div class="card"><small>Total Beban</small><h3 id="beban">Rp0</h3></div>
+<div class="card"><small>Laba / Rugi</small><h3 id="labaTotal">Rp0</h3></div>
+</div>
+</section>
+
+<section id="input">
+<h3>Input Transaksi</h3>
+<form id="formTransaksi">
+<div class="formgrid">
+<div>
+<label>Tanggal</label>
+<input type="date" id="tanggal" required>
+</div>
+<div>
+<label>Jenis Transaksi</label>
+<select id="jenis">
+<option value="income">Pendapatan</option>
+<option value="expense">Beban / Pengeluaran</option>
+<option value="capital">Modal Masuk</option>
+<option value="debt_in">Utang Diterima</option>
+<option value="debt_out">Pembayaran Utang</option>
+<option value="asset_buy">Pembelian Aset</option>
+<option value="withdrawal">Prive / Pengambilan Modal</option>
+</select>
+</div>
+</div>
+<label>Keterangan</label>
+<input type="text" id="keterangan" placeholder="Contoh: Penjualan barang" required>
+<label>Jumlah Rupiah</label>
+<input type="number" id="jumlah" min="1" step="1" placeholder="Masukkan nominal" required>
+<button type="submit">+ Simpan Transaksi</button>
+</form>
+</section>
+
+<section id="buku">
+<h3>Buku Kas / Daftar Transaksi</h3>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Tanggal</th><th>Keterangan</th><th>Jenis</th><th class="money">Jumlah</th><th>Aksi</th></tr></thead>
+<tbody id="daftar"></tbody>
+</table>
+</div>
+</section>
+
+<section id="laba">
+<h3>Laporan Laba Rugi</h3>
+<p>Perhitungan berdasarkan seluruh transaksi yang tersimpan.</p>
+<div class="tablewrap">
+<table>
+<tr><td>Pendapatan</td><td class="money" id="lrPendapatan">Rp0</td></tr>
+<tr><td>Beban / Pengeluaran</td><td class="money" id="lrBeban">Rp0</td></tr>
+<tr class="total"><td>LABA / RUGI BERSIH</td><td class="money" id="lrHasil">Rp0</td></tr>
+</table>
+</div>
+</section>
+
+<section id="neraca">
+<h3>Laporan Neraca</h3>
+<p>Posisi keuangan berdasarkan transaksi yang dicatat.</p>
+<div class="tablewrap">
+<table>
+<tr class="total"><td colspan="2">ASET</td></tr>
+<tr><td>Kas</td><td class="money" id="nKas">Rp0</td></tr>
+<tr><td>Aset Tetap / Pembelian Aset</td><td class="money" id="nAset">Rp0</td></tr>
+<tr class="total"><td>JUMLAH ASET</td><td class="money" id="totalAset">Rp0</td></tr>
+<tr class="total"><td colspan="2">KEWAJIBAN</td></tr>
+<tr><td>Utang</td><td class="money" id="nUtang">Rp0</td></tr>
+<tr class="total"><td>JUMLAH KEWAJIBAN</td><td class="money" id="totalUtang">Rp0</td></tr>
+<tr class="total"><td colspan="2">MODAL / EKUITAS</td></tr>
+<tr><td>Modal Masuk</td><td class="money" id="nModal">Rp0</td></tr>
+<tr><td>Laba / Rugi Berjalan</td><td class="money" id="nLaba">Rp0</td></tr>
+<tr><td>Prive</td><td class="money" id="nPrive">Rp0</td></tr>
+<tr class="total"><td>JUMLAH EKUITAS</td><td class="money" id="totalModal">Rp0</td></tr>
+<tr class="total"><td>TOTAL KEWAJIBAN + EKUITAS</td><td class="money" id="totalPasiva">Rp0</td></tr>
+</table>
+</div>
+<br>
+<div id="statusNeraca" class="status">Neraca seimbang.</div>
+<br>
+<button onclick="window.print()" class="secondary">Cetak Laporan</button>
+<button onclick="hapusSemua()" class="danger">Hapus Semua Data</button>
+</section>
+
+</main>
+
+<footer>FINANCE PRO © 2026 | Aplikasi Laporan Keuangan</footer>
+
+<script>
+const format = n => new Intl.NumberFormat('id-ID',{
+ style:'currency',currency:'IDR',maximumFractionDigits:0
+}).format(n);
+
+let transaksi=[];
+try{
+ transaksi=JSON.parse(localStorage.getItem('financeProData')||'[]');
+ if(!Array.isArray(transaksi)) transaksi=[];
+}catch(e){transaksi=[];}
+
+document.getElementById('tanggal').value=
+new Date().toLocaleDateString('en-CA');
+
+document.getElementById('formTransaksi').addEventListener('submit',function(e){
+ e.preventDefault();
+
+ const t={
+  id:Date.now()+Math.random(),
+  tanggal:document.getElementById('tanggal').value,
+  jenis:document.getElementById('jenis').value,
+  keterangan:document.getElementById('keterangan').value.trim(),
+  jumlah:Number(document.getElementById('jumlah').value)
+ };
+
+ if(!t.tanggal||!t.keterangan||!Number.isFinite(t.jumlah)||t.jumlah<=0){
+  alert('Mohon isi data dengan benar.');
+  return;
+ }
+
+ transaksi.push(t);
+ simpan();
+ this.reset();
+ document.getElementById('tanggal').value=
+ new Date().toLocaleDateString('en-CA');
+});
+
+function simpan(){
+ try{
+  localStorage.setItem('financeProData',JSON.stringify(transaksi));
+  render();
+ }catch(e){
+  alert('Penyimpanan gagal. Periksa ruang penyimpanan browser.');
+ }
+}
+
+function render(){
+ let income=0,expense=0,capital=0,debtIn=0,debtOut=0,
+ asset=0,withdrawal=0,cash=0;
+
+ const nama={
+  income:'Pendapatan',
+  expense:'Beban',
+  capital:'Modal Masuk',
+  debt_in:'Utang Diterima',
+  debt_out:'Pembayaran Utang',
+  asset_buy:'Pembelian Aset',
+  withdrawal:'Prive'
+ };
+
+ transaksi.forEach(t=>{
+  const n=Number(t.jumlah)||0;
+  switch(t.jenis){
+   case 'income':income+=n;cash+=n;break;
+   case 'expense':expense+=n;cash-=n;break;
+   case 'capital':capital+=n;cash+=n;break;
+   case 'debt_in':debtIn+=n;cash+=n;break;
+   case 'debt_out':debtOut+=n;cash-=n;break;
+   case 'asset_buy':asset+=n;cash-=n;break;
+   case 'withdrawal':withdrawal+=n;cash-=n;break;
+  }
+ });
+
+ const profit=income-expense;
+ const totalAssets=cash+asset;
+ const liabilities=debtIn-debtOut;
+ const equity=capital+profit-withdrawal;
+ const totalPasiva=liabilities+equity;
+ const selisih=totalAssets-totalPasiva;
+
+ document.getElementById('kas').textContent=format(cash);
+ document.getElementById('pendapatan').textContent=format(income);
+ document.getElementById('beban').textContent=format(expense);
+ document.getElementById('labaTotal').textContent=format(profit);
+
+ document.getElementById('lrPendapatan').textContent=format(income);
+ document.getElementById('lrBeban').textContent=format(expense);
+ document.getElementById('lrHasil').textContent=format(profit);
+
+ document.getElementById('nKas').textContent=format(cash);
+ document.getElementById('nAset').textContent=format(asset);
+ document.getElementById('totalAset').textContent=format(totalAssets);
+ document.getElementById('nUtang').textContent=format(liabilities);
+ document.getElementById('totalUtang').textContent=format(liabilities);
+ document.getElementById('nModal').textContent=format(capital);
+ document.getElementById('nLaba').textContent=format(profit);
+ document.getElementById('nPrive').textContent=format(withdrawal);
+ document.getElementById('totalModal').textContent=format(equity);
+ document.getElementById('totalPasiva').textContent=format(totalPasiva);
+
+ const status=document.getElementById('statusNeraca');
+ if(Math.abs(selisih)<0.01){
+  status.textContent='✓ NERACA SEIMBANG';
+  status.style.background='#dcfce7';
+  status.style.color='#166534';
+ }else{
+  status.textContent='⚠ NERACA TIDAK SEIMBANG. Selisih: '+format(selisih);
+  status.style.background='#fee2e2';
+  status.style.color='#991b1b';
+ }
+
+ const tbody=document.getElementById('daftar');
+ tbody.innerHTML='';
+
+ [...transaksi].sort((a,b)=>b.tanggal.localeCompare(a.tanggal))
+ .forEach(t=>{
+  const tr=document.createElement('tr');
+  [t.tanggal,t.keterangan,nama[t.jenis]||t.jenis,format(t.jumlah)]
+  .forEach((value,i)=>{
+   const td=document.createElement('td');
+   td.textContent=value;
+   if(i===3)td.className='money';
+   tr.appendChild(td);
+  });
+  const td=document.createElement('td');
+  const btn=document.createElement('button');
+  btn.className='danger';
+  btn.textContent='Hapus';
+  btn.onclick=()=>hapus(t.id);
+  td.appendChild(btn);
+  tr.appendChild(td);
+  tbody.appendChild(tr);
+ });
+
+ if(!transaksi.length){
+  const tr=document.createElement('tr');
+  const td=document.createElement('td');
+  td.colSpan=5;
+  td.textContent='Belum ada transaksi.';
+  tr.appendChild(td);
+  tbody.appendChild(tr);
+ }
+}
+
+function hapus(id){
+ if(confirm('Hapus transaksi ini?')){
+  transaksi=transaksi.filter(t=>t.id!==id);
+  simpan();
+ }
+}
+
+function hapusSemua(){
+ if(confirm('Yakin ingin menghapus seluruh transaksi?')){
+  transaksi=[];
+  simpan();
+ }
+}
+
+render();
+</script>
+</body>
 </html>
