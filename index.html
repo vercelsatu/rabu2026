@@ -1,0 +1,1402 @@
+
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TK FINANCE PRO - Manajemen Pembayaran Sekolah</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f1f5f9;
+ color:#1e293b;
+}
+header{
+ background:#123653;
+ color:white;
+ padding:22px;
+}
+header h2{margin:0 0 6px}
+header p{margin:0;color:#cbd5e1}
+nav{
+ background:white;
+ padding:12px;
+ display:flex;
+ gap:8px;
+ overflow-x:auto;
+ position:sticky;
+ top:0;
+ z-index:5;
+ border-bottom:1px solid #ddd;
+}
+nav a{
+ white-space:nowrap;
+ text-decoration:none;
+ color:#1d4ed8;
+ padding:10px;
+ font-size:13px;
+ font-weight:bold;
+}
+main{max-width:1150px;margin:auto;padding:16px}
+section{
+ background:white;
+ border-radius:12px;
+ padding:18px;
+ margin-bottom:18px;
+ box-shadow:0 2px 8px #0000000b;
+}
+h3{margin-top:0;color:#163b65}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:12px;
+}
+.card{
+ background:#eaf2ff;
+ padding:17px;
+ border-radius:10px;
+}
+.card small{color:#475569}
+.card h3{
+ font-size:19px;
+ margin:10px 0 0;
+ overflow-wrap:anywhere;
+}
+input,select,textarea{
+ width:100%;
+ padding:12px;
+ border:1px solid #cbd5e1;
+ border-radius:7px;
+ margin:7px 0 13px;
+ background:white;
+ font-family:Arial,sans-serif;
+}
+label{font-size:13px;font-weight:bold}
+button{
+ border:0;
+ padding:12px 17px;
+ border-radius:7px;
+ background:#1d4ed8;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+ margin:3px;
+}
+button.danger{background:#dc2626;padding:8px 10px}
+button.secondary{background:#475569}
+button.success{background:#15803d}
+button.small{padding:7px 10px;font-size:12px}
+table{
+ width:100%;
+ border-collapse:collapse;
+ min-width:550px;
+}
+th,td{
+ padding:11px 9px;
+ border-bottom:1px solid #e2e8f0;
+ text-align:left;
+ font-size:13px;
+}
+th{background:#eff6ff}
+.tablewrap{overflow-x:auto}
+.money{text-align:right;white-space:nowrap}
+.total{font-weight:bold;background:#eff6ff}
+.status{
+ padding:12px;
+ border-radius:8px;
+ background:#dcfce7;
+ color:#166534;
+ font-weight:bold;
+}
+.formgrid{
+ display:grid;
+ grid-template-columns:1fr;
+ gap:8px;
+}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#64748b;
+ font-size:12px;
+}
+.badge{
+ padding:5px 9px;
+ border-radius:20px;
+ font-size:11px;
+ font-weight:bold;
+}
+.lunas{background:#dcfce7;color:#166534}
+.belum{background:#fee2e2;color:#991b1b}
+#loginScreen{
+ max-width:400px;
+ margin:70px auto;
+ padding:25px;
+ background:white;
+ border-radius:12px;
+ box-shadow:0 4px 15px #0002;
+}
+#loginScreen h2{text-align:center;color:#163b65}
+#loginScreen[hidden]{display:none}
+#app[hidden]{display:none}
+.login-error{color:#dc2626;font-size:13px}
+.login-logo{text-align:center;font-size:45px}
+.info{
+ background:#eff6ff;
+ padding:12px;
+ border-radius:8px;
+ font-size:13px;
+ color:#1e40af;
+ margin-bottom:12px;
+}
+@media(min-width:700px){
+ .formgrid{grid-template-columns:1fr 1fr;gap:12px}
+}
+@media print{
+ nav,button,.no-print,footer,#loginScreen{
+  display:none!important;
+ }
+ body{background:white}
+ main{padding:0}
+ section{box-shadow:none;break-inside:avoid}
+ table{min-width:0}
+ th,td{font-size:10px;padding:7px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+
+<div id="loginScreen">
+
+ <div class="login-logo">🏫</div>
+ <h2>TK FINANCE PRO</h2>
+
+ <p style="text-align:center">
+  Sistem Manajemen Pembayaran Sekolah TK
+ </p>
+
+ <form id="formLogin">
+
+  <label>Username</label>
+  <input type="text" id="usernameLogin"
+   placeholder="Username admin" required>
+
+  <label>Password</label>
+  <input type="password" id="passwordLogin"
+   placeholder="Password admin" required>
+
+  <p id="loginError" class="login-error"></p>
+
+  <button type="submit" style="width:100%">
+   LOGIN ADMIN
+  </button>
+
+ </form>
+
+ <p style="text-align:center;font-size:12px;color:#64748b">
+  TK FINANCE PRO © 2026
+ </p>
+</div>
+
+
+<!-- APLIKASI -->
+
+<div id="app" hidden>
+
+<header>
+ <h2>TK FINANCE PRO</h2>
+ <p>Manajemen Pembayaran Sekolah Taman Kanak-Kanak</p>
+
+ <button onclick="logout()"
+  style="background:#dc2626;margin-top:12px">
+  LOGOUT
+ </button>
+</header>
+
+<nav>
+ <a href="#dashboard">Dashboard</a>
+ <a href="#siswa">Data Siswa</a>
+ <a href="#pembayaran">Pembayaran</a>
+ <a href="#daftarPembayaran">Daftar Pembayaran</a>
+ <a href="#tunggakan">Tunggakan</a>
+ <a href="#laporan">Laporan</a>
+ <a href="#akun">Pengaturan</a>
+</nav>
+
+<main>
+
+<!-- DASHBOARD -->
+
+<section id="dashboard">
+
+ <h3>Dashboard Pembayaran Sekolah</h3>
+
+ <label>Periode Laporan</label>
+ <input type="month" id="periodeDashboard">
+
+ <div class="cards">
+
+  <div class="card">
+   <small>Jumlah Siswa</small>
+   <h3 id="jumlahSiswa">0</h3>
+  </div>
+
+  <div class="card">
+   <small>Penerimaan Bulan Ini</small>
+   <h3 id="penerimaan">Rp0</h3>
+  </div>
+
+  <div class="card">
+   <small>Tunggakan SPP</small>
+   <h3 id="tunggakanTotal">Rp0</h3>
+  </div>
+
+  <div class="card">
+   <small>Siswa Lunas SPP</small>
+   <h3 id="siswaLunas">0</h3>
+  </div>
+
+ </div>
+
+</section>
+
+
+<!-- DATA SISWA -->
+
+<section id="siswa">
+
+ <h3>Data Siswa TK</h3>
+
+ <div class="info">
+  Masukkan identitas siswa dan besaran SPP bulanan masing-masing.
+ </div>
+
+ <form id="formSiswa">
+
+  <input type="hidden" id="editSiswaId">
+
+  <div class="formgrid">
+
+   <div>
+    <label>NIS / Nomor Induk Siswa</label>
+    <input type="text" id="nis"
+     placeholder="Contoh: TK001" required>
+   </div>
+
+   <div>
+    <label>Nama Lengkap Siswa</label>
+    <input type="text" id="namaSiswa"
+     placeholder="Nama siswa" required>
+   </div>
+
+   <div>
+    <label>Kelas</label>
+    <select id="kelas">
+     <option value="Kelompok A">Kelompok A</option>
+     <option value="Kelompok B">Kelompok B</option>
+     <option value="Kelompok Bermain">Kelompok Bermain</option>
+    </select>
+   </div>
+
+   <div>
+    <label>Nama Orang Tua / Wali</label>
+    <input type="text" id="orangTua"
+     placeholder="Nama orang tua" required>
+   </div>
+
+   <div>
+    <label>Nomor Telepon Orang Tua</label>
+    <input type="tel" id="telepon"
+     placeholder="Nomor HP">
+   </div>
+
+   <div>
+    <label>SPP Bulanan (Rp)</label>
+    <input type="number" id="spp"
+     min="0" step="1" placeholder="Contoh: 150000" required>
+   </div>
+
+  </div>
+
+  <button type="submit" id="tombolSiswa">
+   + Simpan Data Siswa
+  </button>
+
+  <button type="button" class="secondary"
+   onclick="resetFormSiswa()">
+   Batal
+  </button>
+
+ </form>
+
+ <hr>
+
+ <label>Cari Siswa</label>
+ <input type="search" id="cariSiswa"
+  placeholder="Cari nama atau nomor induk...">
+
+ <div class="tablewrap">
+
+  <table>
+   <thead>
+    <tr>
+     <th>No</th>
+     <th>NIS</th>
+     <th>Nama Siswa</th>
+     <th>Kelas</th>
+     <th>Orang Tua</th>
+     <th>SPP Bulanan</th>
+     <th>Aksi</th>
+    </tr>
+   </thead>
+   <tbody id="tabelSiswa"></tbody>
+  </table>
+
+ </div>
+
+</section>
+
+
+<!-- PEMBAYARAN -->
+
+<section id="pembayaran">
+
+ <h3>Input Pembayaran Siswa</h3>
+
+ <div class="info">
+  Pilih nama siswa, jenis pembayaran, periode, dan nominal yang dibayarkan.
+ </div>
+
+ <form id="formPembayaran">
+
+  <div class="formgrid">
+
+   <div>
+    <label>Tanggal Pembayaran</label>
+    <input type="date" id="tanggalBayar" required>
+   </div>
+
+   <div>
+    <label>Nama Siswa</label>
+    <select id="pilihSiswa" required>
+     <option value="">-- Pilih Siswa --</option>
+    </select>
+   </div>
+
+   <div>
+    <label>Jenis Pembayaran</label>
+    <select id="jenisBayar">
+     <option value="SPP">SPP Bulanan</option>
+     <option value="Pendaftaran">Uang Pendaftaran</option>
+     <option value="Seragam">Uang Seragam</option>
+     <option value="Kegiatan">Uang Kegiatan</option>
+     <option value="Buku">Uang Buku</option>
+     <option value="Lainnya">Pembayaran Lainnya</option>
+    </select>
+   </div>
+
+   <div>
+    <label>Periode Pembayaran</label>
+    <input type="month" id="periodeBayar" required>
+   </div>
+
+   <div>
+    <label>Jumlah Pembayaran (Rp)</label>
+    <input type="number" id="jumlahBayar"
+     min="1" step="1" placeholder="Masukkan nominal" required>
+   </div>
+
+   <div>
+    <label>Metode Pembayaran</label>
+    <select id="metode">
+     <option value="Tunai">Tunai</option>
+     <option value="Transfer">Transfer</option>
+     <option value="Lainnya">Lainnya</option>
+    </select>
+   </div>
+
+  </div>
+
+  <label>Keterangan</label>
+  <input type="text" id="keteranganBayar"
+   placeholder="Contoh: SPP bulan Januari">
+
+  <button type="submit">
+   + Simpan Pembayaran
+  </button>
+
+ </form>
+
+</section>
+
+
+<!-- DAFTAR PEMBAYARAN -->
+
+<section id="daftarPembayaran">
+
+ <h3>Daftar Transaksi Pembayaran</h3>
+
+ <label>Filter Periode</label>
+ <input type="month" id="filterPembayaran">
+
+ <div class="tablewrap">
+
+  <table>
+   <thead>
+    <tr>
+     <th>No</th>
+     <th>Tanggal</th>
+     <th>Nama Siswa</th>
+     <th>Jenis</th>
+     <th>Periode</th>
+     <th>Jumlah</th>
+     <th>Metode</th>
+     <th>Aksi</th>
+    </tr>
+   </thead>
+
+   <tbody id="tabelPembayaran"></tbody>
+
+   <tfoot>
+    <tr class="total">
+     <td colspan="5">TOTAL PEMBAYARAN</td>
+     <td class="money" id="totalPembayaran">Rp0</td>
+     <td colspan="2"></td>
+    </tr>
+   </tfoot>
+  </table>
+
+ </div>
+
+</section>
+
+
+<!-- TUNGGAKAN -->
+
+<section id="tunggakan">
+
+ <h3>Daftar Tunggakan SPP</h3>
+
+ <p>
+  Tunggakan dihitung dari tarif SPP siswa dikurangi seluruh pembayaran SPP pada periode yang dipilih.
+ </p>
+
+ <label>Periode Tunggakan</label>
+ <input type="month" id="periodeTunggakan">
+
+ <div class="cards">
+
+  <div class="card">
+   <small>Total Tagihan SPP</small>
+   <h3 id="tagihanSPP">Rp0</h3>
+  </div>
+
+  <div class="card">
+   <small>Total SPP Diterima</small>
+   <h3 id="diterimaSPP">Rp0</h3>
+  </div>
+
+  <div class="card">
+   <small>Sisa Tunggakan</small>
+   <h3 id="sisaTunggakan">Rp0</h3>
+  </div>
+
+ </div>
+
+ <br>
+
+ <div class="tablewrap">
+
+  <table>
+   <thead>
+    <tr>
+     <th>No</th>
+     <th>NIS</th>
+     <th>Nama Siswa</th>
+     <th>Kelas</th>
+     <th>Tagihan</th>
+     <th>Dibayar</th>
+     <th>Sisa</th>
+     <th>Status</th>
+    </tr>
+   </thead>
+
+   <tbody id="tabelTunggakan"></tbody>
+  </table>
+
+ </div>
+
+</section>
+
+
+<!-- LAPORAN -->
+
+<section id="laporan">
+
+ <h3>Laporan Keuangan Sekolah</h3>
+
+ <label>Pilih Bulan Laporan</label>
+ <input type="month" id="periodeLaporan">
+
+ <div class="tablewrap">
+
+  <table>
+
+   <tr class="total">
+    <td colspan="2">LAPORAN PENERIMAAN</td>
+   </tr>
+
+   <tr>
+    <td>SPP Bulanan</td>
+    <td class="money" id="lapSPP">Rp0</td>
+   </tr>
+
+   <tr>
+    <td>Uang Pendaftaran</td>
+    <td class="money" id="lapDaftar">Rp0</td>
+   </tr>
+
+   <tr>
+    <td>Uang Seragam</td>
+    <td class="money" id="lapSeragam">Rp0</td>
+   </tr>
+
+   <tr>
+    <td>Uang Kegiatan</td>
+    <td class="money" id="lapKegiatan">Rp0</td>
+   </tr>
+
+   <tr>
+    <td>Uang Buku</td>
+    <td class="money" id="lapBuku">Rp0</td>
+   </tr>
+
+   <tr>
+    <td>Pembayaran Lainnya</td>
+    <td class="money" id="lapLainnya">Rp0</td>
+   </tr>
+
+   <tr class="total">
+    <td>TOTAL PENERIMAAN</td>
+    <td class="money" id="lapTotal">Rp0</td>
+   </tr>
+
+  </table>
+
+ </div>
+
+ <br>
+
+ <button onclick="window.print()" class="secondary">
+  Cetak Laporan
+ </button>
+
+</section>
+
+
+<!-- PENGATURAN AKUN -->
+
+<section id="akun">
+
+ <h3>Pengaturan Admin</h3>
+
+ <form id="formAkun">
+
+  <label>Password Lama</label>
+  <input type="password" id="passwordLama" required>
+
+  <label>Username Baru</label>
+  <input type="text" id="usernameBaru" required>
+
+  <label>Password Baru</label>
+  <input type="password" id="passwordBaru"
+   minlength="6" required>
+
+  <label>Konfirmasi Password Baru</label>
+  <input type="password" id="konfirmasiPassword" required>
+
+  <button type="submit">
+   Simpan Perubahan Akun
+  </button>
+
+ </form>
+
+ <p id="pesanAkun"></p>
+
+</section>
+
+</main>
+
+<footer>
+ TK FINANCE PRO © 2026 | Sistem Administrasi Pembayaran Sekolah
+</footer>
+
+</div>
+
+
+<script>
+
+// ===================================
+// FUNGSI DASAR
+// ===================================
+
+const format = n => new Intl.NumberFormat('id-ID',{
+ style:'currency',
+ currency:'IDR',
+ maximumFractionDigits:0
+}).format(n);
+
+const sekarang = new Date();
+
+const bulanIni =
+ sekarang.getFullYear() + '-' +
+ String(sekarang.getMonth()+1).padStart(2,'0');
+
+function tanggalHariIni(){
+ return [
+  sekarang.getFullYear(),
+  String(sekarang.getMonth()+1).padStart(2,'0'),
+  String(sekarang.getDate()).padStart(2,'0')
+ ].join('-');
+}
+
+
+// ===================================
+// PENYIMPANAN DATA
+// ===================================
+
+function ambilData(kunci){
+ try{
+  const data=JSON.parse(localStorage.getItem(kunci)||'[]');
+  return Array.isArray(data)?data:[];
+ }catch(e){
+  return [];
+ }
+}
+
+let siswa=ambilData('tkSiswa');
+let pembayaran=ambilData('tkPembayaran');
+
+
+// ===================================
+// LOGIN ADMIN
+// ===================================
+
+const akunDefault={
+ username:'admin',
+ password:'admin123'
+};
+
+let akun;
+
+try{
+ akun=JSON.parse(localStorage.getItem('tkAkun'))||akunDefault;
+ if(!akun.username || !akun.password) akun=akunDefault;
+}catch(e){
+ akun=akunDefault;
+}
+
+function tampilkanAplikasi(){
+ document.getElementById('loginScreen').hidden=true;
+ document.getElementById('app').hidden=false;
+}
+
+function tampilkanLogin(){
+ document.getElementById('loginScreen').hidden=false;
+ document.getElementById('app').hidden=true;
+}
+
+document.getElementById('formLogin')
+.addEventListener('submit',function(e){
+ e.preventDefault();
+
+ const user=document.getElementById('usernameLogin').value.trim();
+ const pass=document.getElementById('passwordLogin').value;
+
+ if(user===akun.username && pass===akun.password){
+  sessionStorage.setItem('tkLogin','true');
+  tampilkanAplikasi();
+  document.getElementById('loginError').textContent='';
+  this.reset();
+ }else{
+  document.getElementById('loginError').textContent=
+  'Username atau password salah!';
+ }
+});
+
+function logout(){
+ if(confirm('Yakin ingin keluar dari aplikasi?')){
+  sessionStorage.removeItem('tkLogin');
+  tampilkanLogin();
+ }
+}
+
+
+// ===================================
+// GANTI AKUN
+// ===================================
+
+document.getElementById('formAkun')
+.addEventListener('submit',function(e){
+ e.preventDefault();
+
+ const lama=document.getElementById('passwordLama').value;
+ const user=document.getElementById('usernameBaru').value.trim();
+ const pass=document.getElementById('passwordBaru').value;
+ const konfirmasi=document.getElementById('konfirmasiPassword').value;
+ const pesan=document.getElementById('pesanAkun');
+
+ if(lama!==akun.password){
+  pesan.textContent='Password lama salah!';
+  pesan.style.color='red';
+  return;
+ }
+
+ if(!user || pass.length<6){
+  pesan.textContent='Username harus diisi dan password minimal 6 karakter!';
+  pesan.style.color='red';
+  return;
+ }
+
+ if(pass!==konfirmasi){
+  pesan.textContent='Konfirmasi password tidak cocok!';
+  pesan.style.color='red';
+  return;
+ }
+
+ const akunBaru={username:user,password:pass};
+
+ try{
+  localStorage.setItem('tkAkun',JSON.stringify(akunBaru));
+  akun=akunBaru;
+
+  this.reset();
+  sessionStorage.removeItem('tkLogin');
+  tampilkanLogin();
+
+  alert('Akun berhasil diubah. Silakan login kembali.');
+ }catch(e){
+  pesan.textContent='Gagal menyimpan akun!';
+  pesan.style.color='red';
+ }
+});
+
+
+// ===================================
+// SIMPAN DATABASE LOKAL
+// ===================================
+
+function simpanSiswa(){
+ try{
+  localStorage.setItem('tkSiswa',JSON.stringify(siswa));
+  return true;
+ }catch(e){
+  alert('Gagal menyimpan data siswa!');
+  return false;
+ }
+}
+
+function simpanPembayaran(){
+ try{
+  localStorage.setItem('tkPembayaran',JSON.stringify(pembayaran));
+  return true;
+ }catch(e){
+  alert('Gagal menyimpan pembayaran!');
+  return false;
+ }
+}
+
+
+// ===================================
+// FORM DATA SISWA
+// ===================================
+
+document.getElementById('formSiswa')
+.addEventListener('submit',function(e){
+ e.preventDefault();
+
+ const id=document.getElementById('editSiswaId').value;
+
+ const data={
+  nis:document.getElementById('nis').value.trim(),
+  nama:document.getElementById('namaSiswa').value.trim(),
+  kelas:document.getElementById('kelas').value,
+  orangTua:document.getElementById('orangTua').value.trim(),
+  telepon:document.getElementById('telepon').value.trim(),
+  spp:Number(document.getElementById('spp').value)
+ };
+
+ if(!data.nis || !data.nama || !data.orangTua ||
+ !Number.isFinite(data.spp) || data.spp<0){
+  alert('Periksa kembali data siswa!');
+  return;
+ }
+
+ const duplikat=siswa.some(s=>
+  s.nis.toLowerCase()===data.nis.toLowerCase() &&
+  s.id!==id
+ );
+
+ if(duplikat){
+  alert('Nomor induk siswa sudah digunakan!');
+  return;
+ }
+
+ if(id){
+  const index=siswa.findIndex(s=>s.id===id);
+  if(index!==-1){
+   siswa[index]={...siswa[index],...data};
+  }
+ }else{
+  data.id=String(Date.now())+Math.random();
+  siswa.push(data);
+ }
+
+ if(simpanSiswa()){
+  resetFormSiswa();
+  render();
+  alert('Data siswa berhasil disimpan!');
+ }
+});
+
+function resetFormSiswa(){
+ document.getElementById('formSiswa').reset();
+ document.getElementById('editSiswaId').value='';
+ document.getElementById('tombolSiswa').textContent='+ Simpan Data Siswa';
+}
+
+function editSiswa(id){
+ const s=siswa.find(x=>x.id===id);
+ if(!s)return;
+
+ document.getElementById('editSiswaId').value=s.id;
+ document.getElementById('nis').value=s.nis;
+ document.getElementById('namaSiswa').value=s.nama;
+ document.getElementById('kelas').value=s.kelas;
+ document.getElementById('orangTua').value=s.orangTua;
+ document.getElementById('telepon').value=s.telepon;
+ document.getElementById('spp').value=s.spp;
+
+ document.getElementById('tombolSiswa').textContent='Update Data Siswa';
+
+ location.hash='siswa';
+}
+
+function hapusSiswa(id){
+ const s=siswa.find(x=>x.id===id);
+ if(!s)return;
+
+ if(!confirm('Hapus siswa '+s.nama+'? Seluruh riwayat pembayarannya juga akan dihapus.'))return;
+
+ siswa=siswa.filter(x=>x.id!==id);
+ pembayaran=pembayaran.filter(p=>p.siswaId!==id);
+
+ simpanSiswa();
+ simpanPembayaran();
+ render();
+}
+
+
+// ===================================
+// PENCARIAN SISWA
+// ===================================
+
+document.getElementById('cariSiswa')
+.addEventListener('input',renderSiswa);
+
+
+// ===================================
+// PILIHAN SISWA
+// ===================================
+
+function isiPilihanSiswa(){
+ const select=document.getElementById('pilihSiswa');
+ const pilihan=select.value;
+
+ select.innerHTML='<option value="">-- Pilih Siswa --</option>';
+
+ siswa.forEach(s=>{
+  const op=document.createElement('option');
+  op.value=s.id;
+  op.textContent=s.nis+' - '+s.nama;
+  select.appendChild(op);
+ });
+
+ if(siswa.some(s=>s.id===pilihan)){
+  select.value=pilihan;
+ }
+}
+
+
+// ===================================
+// FORM PEMBAYARAN
+// ===================================
+
+document.getElementById('formPembayaran')
+.addEventListener('submit',function(e){
+ e.preventDefault();
+
+ const siswaId=document.getElementById('pilihSiswa').value;
+ const siswaTerpilih=siswa.find(s=>s.id===siswaId);
+
+ if(!siswaTerpilih){
+  alert('Silakan pilih siswa!');
+  return;
+ }
+
+ const jumlah=Number(document.getElementById('jumlahBayar').value);
+
+ if(!Number.isFinite(jumlah)||jumlah<=0){
+  alert('Nominal pembayaran tidak valid!');
+  return;
+ }
+
+ const data={
+  id:String(Date.now())+Math.random(),
+  siswaId:siswaId,
+  tanggal:document.getElementById('tanggalBayar').value,
+  jenis:document.getElementById('jenisBayar').value,
+  periode:document.getElementById('periodeBayar').value,
+  jumlah:jumlah,
+  metode:document.getElementById('metode').value,
+  keterangan:document.getElementById('keteranganBayar').value.trim()
+ };
+
+ if(!data.tanggal||!data.periode){
+  alert('Tanggal dan periode wajib diisi!');
+  return;
+ }
+
+ pembayaran.push(data);
+
+ if(simpanPembayaran()){
+  this.reset();
+  document.getElementById('tanggalBayar').value=tanggalHariIni();
+  document.getElementById('periodeBayar').value=bulanIni;
+  document.getElementById('filterPembayaran').value=bulanIni;
+  render();
+
+  alert('Pembayaran berhasil disimpan!');
+  cetakKwitansi(data.id);
+ }
+});
+
+
+// ===================================
+// HAPUS PEMBAYARAN
+// ===================================
+
+function hapusPembayaran(id){
+ if(!confirm('Hapus transaksi pembayaran ini?'))return;
+
+ pembayaran=pembayaran.filter(p=>p.id!==id);
+
+ if(simpanPembayaran())render();
+}
+
+
+// ===================================
+// CETAK KWITANSI
+// ===================================
+
+function cetakKwitansi(id){
+ const p=pembayaran.find(x=>x.id===id);
+ if(!p)return;
+
+ const s=siswa.find(x=>x.id===p.siswaId);
+ if(!s)return;
+
+ const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,c=>({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+ })[c]);
+
+ const win=window.open('','_blank');
+
+ if(!win){
+  alert('Izinkan pop-up browser untuk mencetak kwitansi.');
+  return;
+ }
+
+ win.document.write(`
+ <!DOCTYPE html>
+ <html lang="id">
+ <head>
+ <meta charset="UTF-8">
+ <title>Kwitansi Pembayaran TK</title>
+ <style>
+ body{font-family:Arial;padding:25px;color:#222}
+ .box{max-width:600px;margin:auto;border:2px solid #123653;padding:25px}
+ h2{text-align:center;color:#123653}
+ .line{border-top:1px dashed #777;margin:20px 0}
+ table{width:100%;line-height:2}
+ td:first-child{width:42%}
+ .nominal{font-size:20px;font-weight:bold}
+ button{padding:10px 20px;margin-top:20px}
+ @media print{button{display:none}}
+ </style>
+ </head>
+ <body>
+ <div class="box">
+  <h2>KWITANSI PEMBAYARAN</h2>
+  <p style="text-align:center">TAMAN KANAK-KANAK</p>
+  <div class="line"></div>
+  <table>
+   <tr><td>No. NIS</td><td>: ${escapeHTML(s.nis)}</td></tr>
+   <tr><td>Nama Siswa</td><td>: ${escapeHTML(s.nama)}</td></tr>
+   <tr><td>Kelas</td><td>: ${escapeHTML(s.kelas)}</td></tr>
+   <tr><td>Tanggal</td><td>: ${escapeHTML(p.tanggal)}</td></tr>
+   <tr><td>Jenis Pembayaran</td><td>: ${escapeHTML(p.jenis)}</td></tr>
+   <tr><td>Periode</td><td>: ${escapeHTML(p.periode)}</td></tr>
+   <tr><td>Metode</td><td>: ${escapeHTML(p.metode)}</td></tr>
+  </table>
+  <div class="line"></div>
+  <p>Telah diterima pembayaran sebesar:</p>
+  <p class="nominal">${escapeHTML(format(p.jumlah))}</p>
+  <p>Keterangan: ${escapeHTML(p.keterangan||'-')}</p>
+  <br>
+  <p style="text-align:right">Petugas Administrasi</p>
+  <br><br>
+  <p style="text-align:right">(__________________)</p>
+  <button onclick="window.print()">CETAK KWITANSI</button>
+ </div>
+ </body>
+ </html>
+ `);
+
+ win.document.close();
+}
+
+
+// ===================================
+// FILTER PERIODE
+// ===================================
+
+['periodeDashboard','filterPembayaran',
+ 'periodeTunggakan','periodeLaporan']
+.forEach(id=>{
+ document.getElementById(id).addEventListener('change',render);
+});
+
+
+// ===================================
+// RENDER DATA SISWA
+// ===================================
+
+function renderSiswa(){
+
+ const tbody=document.getElementById('tabelSiswa');
+ const cari=document.getElementById('cariSiswa').value.toLowerCase();
+
+ tbody.innerHTML='';
+
+ const hasil=siswa.filter(s=>
+  s.nama.toLowerCase().includes(cari) ||
+  s.nis.toLowerCase().includes(cari)
+ );
+
+ hasil.forEach((s,i)=>{
+  const tr=document.createElement('tr');
+
+  const values=[
+   i+1,s.nis,s.nama,s.kelas,s.orangTua,format(s.spp)
+  ];
+
+  values.forEach(v=>{
+   const td=document.createElement('td');
+   td.textContent=v;
+   tr.appendChild(td);
+  });
+
+  const td=document.createElement('td');
+
+  const edit=document.createElement('button');
+  edit.className='small';
+  edit.textContent='Edit';
+  edit.onclick=()=>editSiswa(s.id);
+
+  const hapus=document.createElement('button');
+  hapus.className='danger small';
+  hapus.textContent='Hapus';
+  hapus.onclick=()=>hapusSiswa(s.id);
+
+  td.append(edit,document.createElement('br'),hapus);
+  tr.appendChild(td);
+  tbody.appendChild(tr);
+ });
+
+ if(!hasil.length){
+  const tr=document.createElement('tr');
+  const td=document.createElement('td');
+  td.colSpan=7;
+  td.textContent='Belum ada data siswa.';
+  tr.appendChild(td);
+  tbody.appendChild(tr);
+ }
+}
+
+
+// ===================================
+// RENDER PEMBAYARAN
+// ===================================
+
+function renderPembayaran(){
+
+ const periode=document.getElementById('filterPembayaran').value;
+ const tbody=document.getElementById('tabelPembayaran');
+
+ tbody.innerHTML='';
+
+ const data=pembayaran
+  .filter(p=>!periode||p.periode===periode)
+  .sort((a,b)=>b.tanggal.localeCompare(a.tanggal));
+
+ let total=0;
+
+ data.forEach((p,i)=>{
+  const s=siswa.find(x=>x.id===p.siswaId);
+  const tr=document.createElement('tr');
+
+  const values=[
+   i+1,
+   p.tanggal,
+   s?s.nama:'Siswa tidak ditemukan',
+   p.jenis,
+   p.periode,
+   format(p.jumlah),
+   p.metode
+  ];
+
+  values.forEach((v,j)=>{
+   const td=document.createElement('td');
+   td.textContent=v;
+   if(j===5)td.className='money';
+   tr.appendChild(td);
+  });
+
+  total+=Number(p.jumlah)||0;
+
+  const td=document.createElement('td');
+
+  const cetak=document.createElement('button');
+  cetak.className='small secondary';
+  cetak.textContent='Cetak';
+  cetak.onclick=()=>cetakKwitansi(p.id);
+
+  const hapus=document.createElement('button');
+  hapus.className='danger small';
+  hapus.textContent='Hapus';
+  hapus.onclick=()=>hapusPembayaran(p.id);
+
+  td.append(cetak,document.createElement('br'),hapus);
+  tr.appendChild(td);
+  tbody.appendChild(tr);
+ });
+
+ if(!data.length){
+  const tr=document.createElement('tr');
+  const td=document.createElement('td');
+  td.colSpan=8;
+  td.textContent='Belum ada pembayaran.';
+  tr.appendChild(td);
+  tbody.appendChild(tr);
+ }
+
+ document.getElementById('totalPembayaran').textContent=format(total);
+}
+
+
+// ===================================
+// PERHITUNGAN TUNGGAKAN SPP
+// ===================================
+
+function hitungTunggakan(){
+
+ const periode=document.getElementById('periodeTunggakan').value;
+
+ const tbody=document.getElementById('tabelTunggakan');
+
+ tbody.innerHTML='';
+
+ let totalTagihan=0;
+ let totalBayar=0;
+ let totalSisa=0;
+ let lunas=0;
+
+ siswa.forEach((s,i)=>{
+
+  const tagihan=Number(s.spp)||0;
+
+  const dibayar=pembayaran
+   .filter(p=>
+    p.siswaId===s.id &&
+    p.jenis==='SPP' &&
+    p.periode===periode
+   )
+   .reduce((sum,p)=>sum+(Number(p.jumlah)||0),0);
+
+  const sisa=Math.max(0,tagihan-dibayar);
+
+  totalTagihan+=tagihan;
+  totalBayar+=dibayar;
+  totalSisa+=sisa;
+
+  if(sisa===0)lunas++;
+
+  const tr=document.createElement('tr');
+
+  const values=[
+   i+1,s.nis,s.nama,s.kelas,
+   format(tagihan),format(dibayar),format(sisa)
+  ];
+
+  values.forEach((v,j)=>{
+   const td=document.createElement('td');
+   td.textContent=v;
+   if(j>=4)td.className='money';
+   tr.appendChild(td);
+  });
+
+  const td=document.createElement('td');
+
+  const badge=document.createElement('span');
+  badge.className='badge '+(sisa===0?'lunas':'belum');
+  badge.textContent=sisa===0?'LUNAS':'BELUM LUNAS';
+
+  td.appendChild(badge);
+  tr.appendChild(td);
+  tbody.appendChild(tr);
+
+ });
+
+ document.getElementById('tagihanSPP').textContent=format(totalTagihan);
+ document.getElementById('diterimaSPP').textContent=format(totalBayar);
+ document.getElementById('sisaTunggakan').textContent=format(totalSisa);
+ document.getElementById('tunggakanTotal').textContent=format(totalSisa);
+ document.getElementById('siswaLunas').textContent=lunas;
+
+ if(!siswa.length){
+  const tr=document.createElement('tr');
+  const td=document.createElement('td');
+  td.colSpan=8;
+  td.textContent='Belum ada data siswa.';
+  tr.appendChild(td);
+  tbody.appendChild(tr);
+ }
+
+ return {totalTagihan,totalBayar,totalSisa,lunas};
+}
+
+
+// ===================================
+// LAPORAN PENERIMAAN
+// ===================================
+
+function renderLaporan(){
+
+ const periode=document.getElementById('periodeLaporan').value;
+
+ const data=pembayaran.filter(p=>p.periode===periode);
+
+ const kategori={
+  SPP:0,
+  Pendaftaran:0,
+  Seragam:0,
+  Kegiatan:0,
+  Buku:0,
+  Lainnya:0
+ };
+
+ data.forEach(p=>{
+  const jenis=kategori.hasOwnProperty(p.jenis)?p.jenis:'Lainnya';
+  kategori[jenis]+=Number(p.jumlah)||0;
+ });
+
+ document.getElementById('lapSPP').textContent=format(kategori.SPP);
+ document.getElementById('lapDaftar').textContent=format(kategori.Pendaftaran);
+ document.getElementById('lapSeragam').textContent=format(kategori.Seragam);
+ document.getElementById('lapKegiatan').textContent=format(kategori.Kegiatan);
+ document.getElementById('lapBuku').textContent=format(kategori.Buku);
+ document.getElementById('lapLainnya').textContent=format(kategori.Lainnya);
+
+ const total=Object.values(kategori).reduce((a,b)=>a+b,0);
+
+ document.getElementById('lapTotal').textContent=format(total);
+}
+
+
+// ===================================
+// DASHBOARD
+// ===================================
+
+function renderDashboard(){
+
+ const periode=document.getElementById('periodeDashboard').value;
+
+ const total=pembayaran
+  .filter(p=>p.periode===periode)
+  .reduce((sum,p)=>sum+(Number(p.jumlah)||0),0);
+
+ document.getElementById('jumlahSiswa').textContent=siswa.length;
+ document.getElementById('penerimaan').textContent=format(total);
+}
+
+
+// ===================================
+// RENDER SEMUA
+// ===================================
+
+function render(){
+
+ isiPilihanSiswa();
+
+ renderSiswa();
+
+ renderPembayaran();
+
+ hitungTunggakan();
+
+ renderLaporan();
+
+ renderDashboard();
+
+}
+
+
+// ===================================
+// INISIALISASI
+// ===================================
+
+document.getElementById('tanggalBayar').value=tanggalHariIni();
+
+document.getElementById('periodeBayar').value=bulanIni;
+
+document.getElementById('periodeDashboard').value=bulanIni;
+
+document.getElementById('filterPembayaran').value=bulanIni;
+
+document.getElementById('periodeTunggakan').value=bulanIni;
+
+document.getElementById('periodeLaporan').value=bulanIni;
+
+if(sessionStorage.getItem('tkLogin')==='true'){
+ tampilkanAplikasi();
+}else{
+ tampilkanLogin();
+}
+
+render();
+
+</script>
+
+</body>
+</html>
